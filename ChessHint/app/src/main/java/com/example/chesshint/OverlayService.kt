@@ -207,7 +207,9 @@ class OverlayService : Service() {
                             if (prev != null && BoardReader.userJustMoved(prev, pl, color)) {
                                 ui.post { view?.set(null, null) }; shown = false
                             } else {
-                                val mv = engine?.best(BoardReader.toFen(pl, turn), 500)
+                                val fen = BoardReader.toFen(pl, turn)
+                                p.edit().putString("detected_fen", fen).apply()
+                                val mv = engine?.best(fen, 500)
                                 if (mv != null) {
                                     val a = xy(mv.substring(0, 2)); val d = xy(mv.substring(2, 4))
                                     val arr = floatArrayOf(a.first, a.second, d.first, d.second)

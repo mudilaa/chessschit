@@ -87,6 +87,14 @@ class MainActivity : Activity() {
         refresh()
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (::fenE.isInitialized && !manualFen.isChecked) {
+            prefs.getString("detected_fen", null)?.let { fenE.setText(it) }
+        }
+        if (::status.isInitialized) refresh()
+    }
+
     private fun refresh() {
         status.text = if (EngineManager.isInstalled(this)) "Stockfish: ${prefs.getString("sf_tag", "?")} ✓" else "Stockfish не установлен"
     }
